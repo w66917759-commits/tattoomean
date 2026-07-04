@@ -4,7 +4,7 @@ import { hubs, ideaLinks, tattooIdeasHeroImage } from "@/data/guides";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 const title =
-  "Tattoo Ideas for Small Symbols, Forearms, Fine Line & Meaningful Designs";
+  "Tattoo Ideas: Small Symbols, Forearm, Fine Line & Meaning";
 const description =
   "Find tattoo ideas by meaning, placement, style, and readability: small symbols, forearm tattoos, fine line ideas, and meaningful designs.";
 const image = absoluteUrl(tattooIdeasHeroImage);
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   description,
   keywords,
   alternates: {
-    canonical: "/tattoo-ideas/",
+    canonical: "/tattoo-ideas",
   },
   openGraph: {
     title,
     description,
-    url: absoluteUrl("/tattoo-ideas/"),
+    url: absoluteUrl("/tattoo-ideas"),
     siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
@@ -139,7 +139,7 @@ export default function TattooIdeasPage() {
 }
 
 function TattooIdeasStructuredData() {
-  const url = absoluteUrl("/tattoo-ideas/");
+  const url = absoluteUrl("/tattoo-ideas");
   const json = {
     "@context": "https://schema.org",
     "@graph": [

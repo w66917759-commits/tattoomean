@@ -35,7 +35,7 @@ export const legalPages: LegalPage[] = [
       "Learn what Tattoo Decision Guide covers, how to use the site, and what its tattoo planning content is designed to do.",
     summary:
       "Tattoo Decision Guide is an independent planning resource for people comparing tattoo meanings, pain, placement, style, and long-term readability before booking an appointment.",
-    updated: "June 2026",
+    updated: "July 2026",
     sections: [
       {
         heading: "What this site does",
@@ -59,6 +59,18 @@ export const legalPages: LegalPage[] = [
           "We do not provide medical advice, aftercare diagnosis, tattoo removal advice, or personalized safety recommendations. For medical concerns, allergies, skin conditions, infections, or healing issues, contact a qualified health professional.",
         ],
       },
+      {
+        heading: "Editorial standards",
+        body: [
+          "Guides are written as independent planning resources — not as licensed tattoo artist or medical advice. Pain, visibility, and durability ratings are editorial estimates based on commonly reported placement comparisons and general design tradeoffs.",
+          "We do not claim expert review by tattoo practitioners unless a page explicitly says otherwise. Reference images are editorial or stock-style visuals for planning context, not photos of specific client tattoos unless noted.",
+        ],
+        bullets: [
+          "Corrections: email hello@tattoomean.com with the page URL.",
+          "Use guides to narrow choices, then confirm size, placement, and style with a licensed artist.",
+          "Treat pain and aging notes as planning signals, not guarantees.",
+        ],
+      },
     ],
   },
   {
@@ -72,7 +84,7 @@ export const legalPages: LegalPage[] = [
       "Contact Tattoo Decision Guide for editorial corrections, content questions, partnership notes, or site feedback.",
     summary:
       "Use this page for editorial corrections, content questions, site feedback, and general inquiries related to Tattoo Decision Guide.",
-    updated: "June 2026",
+    updated: "July 2026",
     sections: [
       {
         heading: "Contact email",
@@ -109,7 +121,7 @@ export const legalPages: LegalPage[] = [
       "Read the Tattoo Decision Guide privacy policy, including information about analytics, cookies, third-party links, and contact requests.",
     summary:
       "This policy explains what basic information may be collected when people visit Tattoo Decision Guide and how that information is used to operate and improve the site.",
-    updated: "June 2026",
+    updated: "July 2026",
     sections: [
       {
         heading: "Information we may collect",
@@ -153,7 +165,7 @@ export const legalPages: LegalPage[] = [
       "Review the Tattoo Decision Guide terms of use, content limitations, external link policy, and professional advice disclaimer.",
     summary:
       "These terms explain how Tattoo Decision Guide content may be used and clarify the limits of general tattoo planning information on the site.",
-    updated: "June 2026",
+    updated: "July 2026",
     sections: [
       {
         heading: "Use of site content",

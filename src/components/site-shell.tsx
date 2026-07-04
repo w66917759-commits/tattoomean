@@ -119,7 +119,7 @@ export function SiteFooter() {
             <Link href={hubs.meanings.path} className="btn btn-ghost">
               Browse meanings
             </Link>
-            <Link href="/tattoo-ideas/" className="btn btn-ghost">
+            <Link href="/tattoo-ideas" className="btn btn-ghost">
               Tattoo ideas
             </Link>
           </div>
@@ -130,7 +130,7 @@ export function SiteFooter() {
             links={[
               ["Tattoo Meanings", hubs.meanings.path],
               ["Tattoo Pain Chart", hubs.pain.path],
-              ["Tattoo Ideas", "/tattoo-ideas/"],
+              ["Tattoo Ideas", "/tattoo-ideas"],
             ]}
           />
           <FooterGroup
@@ -144,9 +144,9 @@ export function SiteFooter() {
           <FooterGroup
             title="Popular"
             links={[
-              ["Medusa Meaning", "/tattoo-meanings/medusa-tattoo-meaning/"],
-              ["Forearm Tattoos", "/tattoo-placement/forearm-tattoos/"],
-              ["Fine Line Aging", "/tattoo-durability/fine-line-tattoo-aging/"],
+              ["Medusa Meaning", "/tattoo-meanings/medusa-tattoo-meaning"],
+              ["Forearm Tattoos", "/tattoo-placement/forearm-tattoos"],
+              ["Fine Line Aging", "/tattoo-durability/fine-line-tattoo-aging"],
             ]}
           />
           <FooterGroup

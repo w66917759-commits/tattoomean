@@ -95,7 +95,7 @@ export type ComparisonTable = {
 export const hubs: Record<HubKey, Hub> = {
   meanings: {
     key: "meanings",
-    path: "/tattoo-meanings/",
+    path: "/tattoo-meanings",
     title: "Tattoo Meanings",
     h1: "Tattoo Meanings",
     subtitle:
@@ -117,7 +117,7 @@ export const hubs: Record<HubKey, Hub> = {
   },
   pain: {
     key: "pain",
-    path: "/tattoo-pain-chart/",
+    path: "/tattoo-pain-chart",
     title: "Tattoo Pain Chart",
     h1: "Tattoo Pain Chart",
     subtitle:
@@ -183,7 +183,7 @@ export const hubs: Record<HubKey, Hub> = {
   },
   placement: {
     key: "placement",
-    path: "/tattoo-placement/",
+    path: "/tattoo-placement",
     title: "Tattoo Placement Guide",
     h1: "Tattoo Placement Guide",
     subtitle:
@@ -217,7 +217,7 @@ export const hubs: Record<HubKey, Hub> = {
   },
   styles: {
     key: "styles",
-    path: "/tattoo-styles/",
+    path: "/tattoo-styles",
     title: "Tattoo Styles",
     h1: "Tattoo Styles",
     subtitle:
@@ -285,7 +285,7 @@ export const hubs: Record<HubKey, Hub> = {
   },
   durability: {
     key: "durability",
-    path: "/tattoo-durability/",
+    path: "/tattoo-durability",
     title: "Tattoo Durability Guide",
     h1: "Tattoo Durability Guide",
     subtitle:
@@ -340,7 +340,7 @@ const hubPathByKey: Record<HubKey, string> = Object.fromEntries(
 ) as Record<HubKey, string>;
 
 function guidePath(hubKey: HubKey, slug: string) {
-  return `${hubPathByKey[hubKey]}${slug}/`;
+  return `${hubPathByKey[hubKey]}/${slug}`;
 }
 
 function removeEnding(value: string, ending: string) {
@@ -1858,7 +1858,7 @@ export const guides: Guide[] = [
     relatedLinks: [
       {
         title: "Small Tattoo Ideas",
-        href: "/tattoo-ideas/",
+        href: "/tattoo-ideas",
         summary:
           "Simple idea prompts for small symbols, text, and beginner-friendly designs.",
       },
@@ -2540,26 +2540,26 @@ export const ideaLinks: RelatedLink[] = [
   },
   {
     title: "Forearm Tattoo Ideas",
-    href: "/tattoo-placement/forearm-tattoos/",
+    href: "/tattoo-placement/forearm-tattoos",
     summary:
       "A practical placement for first tattoos, symbols, scripts, and medium designs.",
   },
   {
     title: "Fine Line Tattoo Ideas",
-    href: "/tattoo-styles/fine-line-tattoos/",
+    href: "/tattoo-styles/fine-line-tattoos",
     summary:
       "Delicate style ideas with notes on placement and long-term readability.",
   },
   {
     title: "Meaningful Tattoo Ideas",
-    href: "/tattoo-meanings/",
+    href: "/tattoo-meanings",
     summary: "Browse symbolism-first guides before choosing a design direction.",
   },
 ];
 
 export const allStaticPaths = [
   "/",
-  "/tattoo-ideas/",
+  "/tattoo-ideas",
   ...Object.values(hubs).map((hub) => hub.path),
   ...guides.map(getGuidePath),
 ];

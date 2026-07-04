@@ -79,6 +79,7 @@ export function EditorialImage({
   className = "",
   preload = false,
   aspect = "aspect-[4/3]",
+  imageCredit,
 }: {
   src: string;
   alt: string;
@@ -86,6 +87,7 @@ export function EditorialImage({
   className?: string;
   preload?: boolean;
   aspect?: string;
+  imageCredit?: string;
 }) {
   return (
     <figure className={`framed bg-[var(--surface)] ${className}`}>
@@ -101,10 +103,15 @@ export function EditorialImage({
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(13,10,7,0.55)] via-transparent to-transparent" />
       </div>
-      {label ? (
+      {label || imageCredit ? (
         <figcaption className="flex items-center gap-2 border-t border-[var(--line)] px-4 py-3 font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-[0.16em] text-faint">
           <span className="marquee-dot" aria-hidden="true" />
           {label}
+          {imageCredit ? (
+            <span className="mt-1 block normal-case tracking-normal text-faint">
+              {imageCredit}
+            </span>
+          ) : null}
         </figcaption>
       ) : null}
     </figure>

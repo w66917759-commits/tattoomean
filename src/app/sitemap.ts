@@ -44,7 +44,7 @@ function getImages(path: string) {
     return [getHubHeroImagePath("meanings")];
   }
 
-  if (path === "/tattoo-ideas/") {
+  if (path === "/tattoo-ideas") {
     return [tattooIdeasHeroImage];
   }
 

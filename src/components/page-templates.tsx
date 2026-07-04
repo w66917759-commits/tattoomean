@@ -19,7 +19,14 @@ import {
   type HubKey,
   type RelatedLink,
 } from "@/data/guides";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { getGuideDeepContent, getHubDeepContent } from "@/data/guide-deep-content";
+import {
+  DeepGuidePanel,
+  EditorialTrustPanel,
+  HubDeepPanel,
+} from "@/components/editorial-trust";
+import { editorialStandards } from "@/lib/editorial";
+import { absoluteUrl, canonicalPath, siteConfig } from "@/lib/site";
 import { DecisionComparisonPanel } from "./decision-comparison";
 import {
   Breadcrumbs,
@@ -45,7 +52,7 @@ export function hubMetadata(hubKey: HubKey): Metadata {
     description: hub.metaDescription,
     keywords: getHubKeywords(hubKey),
     alternates: {
-      canonical: hub.path,
+      canonical: canonicalPath(hub.path),
     },
     openGraph: {
       title: hub.metaTitle,
@@ -83,7 +90,7 @@ export function guideMetadata(guide: Guide): Metadata {
     description: guide.metaDescription,
     keywords: getGuideKeywords(guide),
     alternates: {
-      canonical: path,
+      canonical: canonicalPath(path),
     },
     openGraph: {
       title: guide.metaTitle,
@@ -157,6 +164,11 @@ export function HubPage({ hubKey }: { hubKey: HubKey }) {
 
       <div className="section">
         <p className="max-w-3xl text-lg leading-8 text-muted">{hub.intro}</p>
+        {getHubDeepContent(hub.key) ? (
+          <div className="mt-8">
+            <HubDeepPanel content={getHubDeepContent(hub.key)!} />
+          </div>
+        ) : null}
         <SearchIntentPanel
           className="mt-8"
           title="Questions this page answers"
@@ -204,6 +216,9 @@ export function HubPage({ hubKey }: { hubKey: HubKey }) {
           <ComparisonTable table={hub.table} />
         </section>
       ) : null}
+      <section className="section">
+        <EditorialTrustPanel context={hub.key === "pain" ? "hub" : "guide"} />
+      </section>
       <HubStructuredData hub={hub} guides={guides} />
     </main>
   );
@@ -257,7 +272,7 @@ export function GuideDetailPage({ guide }: { guide: Guide }) {
               <EditorialImage
                 src={getGuideImagePath(guide)}
                 alt={guide.imageAlt}
-                label={`Visual reference · ${guide.category}`}
+                label={`Editorial reference · ${guide.category} · Not client work`}
                 aspect="aspect-[4/3] lg:aspect-[4/5]"
                 preload
               />
@@ -293,6 +308,10 @@ export function GuideDetailPage({ guide }: { guide: Guide }) {
           </details>
 
           <ProsConsSection guide={guide} />
+          {getGuideDeepContent(guide.slug) ? (
+            <DeepGuidePanel content={getGuideDeepContent(guide.slug)!} />
+          ) : null}
+          <EditorialTrustPanel />
           <SearchIntentPanel
             title="Search questions covered"
             queries={searchQueries}
@@ -581,7 +600,7 @@ function GuideStructuredData({
           "@type": "Thing",
           name: query,
         })),
-        author: organizationNode(),
+        author: articleAuthorNode(),
         publisher: organizationNode(),
         isPartOf: websiteNode(),
         relatedLink: related.slice(0, 4).map((link) => absoluteUrl(link.href)),
@@ -642,5 +661,14 @@ function organizationNode() {
     "@id": `${siteConfig.url}#organization`,
     name: siteConfig.name,
     url: siteConfig.url,
+  };
+}
+
+function articleAuthorNode() {
+  return {
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: editorialStandards.contentType,
   };
 }
